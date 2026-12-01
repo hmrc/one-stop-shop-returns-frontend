@@ -103,13 +103,12 @@
 
     <dl class="govuk-summary-list  govuk-!-margin-bottom-9 govuk-summary-card">
         <div class="govuk-summary-card__title-wrapper" style="padding-bottom: 2px">
-            <dd class="govuk-summary-list__key govuk-!-width-one-third">
-            @messages("checkYourAnswers.vatOnSales.checkYourAnswersLabel")
+            <dt class="govuk-summary-list__key govuk-!-width-one-third">
+                @messages("checkYourAnswers.vatOnSales.checkYourAnswersLabel")
+            </dt>
+            <dd class="govuk-summary-list__value govuk-!-padding-right-8 govuk-!-font-size-24">
+                @Html(currencyFormat(totalVatOnSales))
             </dd>
-            <dd class="govuk-summary-list__value govuk-!-padding-right-0 govuk-!-font-size-24">
-            @Html(currencyFormat(totalVatOnSales))
-            </dd>
-            <dd></dd>
         </div>
     </dl>
 
