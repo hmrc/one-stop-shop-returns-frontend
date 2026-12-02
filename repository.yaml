@@ -1,5 +1,6 @@
 repoVisibility: public_0C3F0CE3E6E6448FAD341E7BFA50FCD333E06A20CFF05FCACE61154DDBBADF71
 digital-service: One Stop Shop
+serviceNowMapping: BSN0005776
 test-repositories:
   - one-stop-shop-returns-performance-tests
   - one-stop-shop-returns-journey-tests
