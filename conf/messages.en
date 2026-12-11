@@ -394,7 +394,8 @@ correctPreviousReturn.lastChance.hint = This is your last chance to correct a pr
 correctionCountry.title = Which country would you like to correct?
 correctionCountry.heading = Which country would you like to correct?
 correctionCountry.caption = Correction period: {0}
-correctionCountry.hint = You can also add a new country that was not included in your previous return.
+correctionCountry.p1 = You can also add a new country that was not included in your previous return.
+correctionCountry.hint = Start typing in the box to find the country name
 correctionCountry.error.required = Select which country you would like to correct
 correctionCountry.error.duplicate = You selected this country already. Select a different one.
 

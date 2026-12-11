@@ -38,14 +38,24 @@
       @govukErrorSummary(ErrorSummaryViewModel(form))
     }
 
+    <h1 class="govuk-heading-l">
+        <span class="govuk-caption-l">
+            @messages("correctionCountry.caption", correctionPeriod.displayText)
+        </span>
+        @messages("correctionCountry.heading")
+    </h1>
+
+    <p class="govuk-body">
+        @messages("correctionCountry.p1")
+    </p>
+
     @govukSelect(
       SelectViewModel(
         field = form("value"),
         items = Country.euCountryWithNISelectItems,
         label = HmrcPageHeadingLabel(
           content = messages("correctionCountry.heading"),
-          caption = messages("correctionCountry.caption", correctionPeriod.displayText),
-          classes = "govuk-label--l"
+          classes = "govuk-visually-hidden"
         )
       ).asAccessibleAutocomplete(Some(
         AccessibleAutocomplete(
