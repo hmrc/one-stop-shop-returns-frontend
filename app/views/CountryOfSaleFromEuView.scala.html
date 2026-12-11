@@ -51,6 +51,7 @@
           defaultValue = Some("")
         )
       ))
+        .withHint(HintViewModel(messages("countryOfSaleFromEu.hint")))
     )
 
     @button("site.continue", period, routes.CountryOfSaleFromEuController.onPageLoad(mode, period, index).url)
