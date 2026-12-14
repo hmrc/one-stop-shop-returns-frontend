@@ -30,6 +30,14 @@
 
 @(form: Form[_], mode: Mode, period: Period, periodIndex: Index, correctionPeriod: Period, countryIndex: Index)(implicit request: Request[_], messages: Messages)
 
+@countryHint = {
+    <p class="govuk-body">
+        @messages("correctionCountry.p1")
+    </p>
+
+    @messages("correctionCountry.hint")
+
+}
 @layout(pageTitle = title(form, messages("correctionCountry.title"))) {
 
   @formHelper(action = controllers.corrections.routes.CorrectionCountryController.onSubmit(mode, period, periodIndex, countryIndex)) {
@@ -38,24 +46,14 @@
       @govukErrorSummary(ErrorSummaryViewModel(form))
     }
 
-    <h1 class="govuk-heading-l">
-        <span class="govuk-caption-l">
-            @messages("correctionCountry.caption", correctionPeriod.displayText)
-        </span>
-        @messages("correctionCountry.heading")
-    </h1>
-
-    <p class="govuk-body">
-        @messages("correctionCountry.p1")
-    </p>
-
     @govukSelect(
       SelectViewModel(
         field = form("value"),
         items = Country.euCountryWithNISelectItems,
         label = HmrcPageHeadingLabel(
           content = messages("correctionCountry.heading"),
-          classes = "govuk-visually-hidden"
+          caption = messages("correctionCountry.caption", correctionPeriod.displayText),
+          classes = "govuk-label--l"
         )
       ).asAccessibleAutocomplete(Some(
         AccessibleAutocomplete(
@@ -63,7 +61,7 @@
           defaultValue = Some("")
         )
       ))
-      .withHint(HintViewModel(messages("correctionCountry.hint")))
+      .withHint(HintViewModel(HtmlContent(countryHint)))
     )
 
     @button("site.continue", period, controllers.corrections.routes.CorrectionCountryController.onPageLoad(mode, period, periodIndex, countryIndex).url)
