@@ -30,6 +30,14 @@
 
 @(form: Form[_], mode: Mode, period: Period, periodIndex: Index, correctionPeriod: Period, countryIndex: Index)(implicit request: Request[_], messages: Messages)
 
+@countryHint = {
+    <p class="govuk-body">
+        @messages("correctionCountry.p1")
+    </p>
+
+    @messages("correctionCountry.hint")
+
+}
 @layout(pageTitle = title(form, messages("correctionCountry.title"))) {
 
   @formHelper(action = controllers.corrections.routes.CorrectionCountryController.onSubmit(mode, period, periodIndex, countryIndex)) {
@@ -53,7 +61,7 @@
           defaultValue = Some("")
         )
       ))
-      .withHint(HintViewModel(messages("correctionCountry.hint")))
+      .withHint(HintViewModel(HtmlContent(countryHint)))
     )
 
     @button("site.continue", period, controllers.corrections.routes.CorrectionCountryController.onPageLoad(mode, period, periodIndex, countryIndex).url)
